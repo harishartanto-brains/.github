@@ -38,6 +38,7 @@ Choose the type by the commit's primary purpose, not by every file it touches; a
 - no trailing period
 - English
 - omit unnecessary definite articles on newly introduced items (`add: plan review skill`, not `add: the plan review skill`)
+- omit redundant file names when a single-file change is already obvious from the type or diff (`docs: tighten new-session opening prompt`, not `docs: tighten new-session opening prompt in README.md`)
 
 Examples:
 - `add: initial SEKAT Brain workspace`
