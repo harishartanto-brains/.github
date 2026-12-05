@@ -69,4 +69,9 @@ peer send_message is blocked across Antigravity projects, so cross-project hando
 
 ## Correcting a commit
 
-Prefer rewriting local history before pushing rather than adding follow-up fix commits. When reverting an already-pushed commit, begin the header with `revert: <original header>` and include `This reverts commit <SHA>` plus the reason in the body.
+Prefer rebuilding `main` history rather than adding follow-up fix commits whenever the commit is still local or near the tip of `main` and safe to rewrite:
+
+- keep each commit's author, author date, and message unless its scope changes;
+- if the commit was already pushed, push with `git push --force-with-lease=main:<full SHA of the previous main>`.
+
+Use `revert:` only when history has progressed far enough that rewriting is no longer practical or safe: begin the header with `revert: <original header>` and include `This reverts commit <SHA>` plus the reason in the body.
