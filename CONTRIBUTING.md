@@ -28,6 +28,7 @@ Rule of thumb: if a reader inspecting `git log` later would ask "why?", write th
 | **refactor** | restructuring rules or skills without changing workflow behaviour |
 | **docs** | documentation-only changes (e.g., `README.md`, `CONTRIBUTING.md`) |
 | **chore** | maintenance that changes no behaviour (e.g., `.gitignore`, repo config, tooling) |
+| **revert** | reverting an earlier commit when rewriting history is unsafe (see below) |
 
 Choose the type by the commit's primary purpose, not by every file it touches; a mixed commit takes the type of its dominant change. In Brain repositories, `AGENTS.md`, `.agents/rules/**`, and `.agents/skills/**` define operational behaviour — edits to them use `add`, `fix`, `update`, or `refactor`, not `docs`.
 
@@ -41,30 +42,31 @@ Choose the type by the commit's primary purpose, not by every file it touches; a
 - omit redundant file names when a single-file change is already obvious from the type or diff (`docs: tighten new-session opening prompt`, not `docs: tighten new-session opening prompt in README.md`)
 
 Examples:
-- `add: initial SEKAT Brain workspace`
-- `update: remove Orchestrator from worker model options`
+- `add: initial MCP tool configuration`
+- `update: require Linear status check before review`
 - `docs: note Linux environment requirement for skill scripts`
 
 ### Proper nouns, acronyms, and identifiers
 
 - **Acronyms** stay uppercase (e.g., `API`, `CLI`, `MCP`, `PNG`, `POSIX`, `PR`, `SHA`, `SSH`, `URL`, `WSL`)
-- **Proper nouns** (products, platforms, OS) keep canonical capitals (e.g., `Antigravity`, `Claude Code`, `Codex`, `GitHub`, `Linear`, `Linux`)
+- **Proper nouns** (products, platforms, OS) keep canonical capitals (e.g., `GitHub`, `Linear`, `Linux`, `Python`)
 - **Identifiers** (file names, directories, commands, flags) keep their exact spelling (e.g., `AGENTS.md`, `SKILL.md`, `workflow.md`, `gh`, `python3`)
 
 ## Body
 
 Apply the same style rules as the summary (statement form rather than imperative), plus:
 
-- lowercase the first letter of every sentence; a sentence opening with a proper noun, acronym, or identifier keeps that token's canonical case (`Linear MCP requires…`, `workflow.md now…`)
-- state what the change is and why it is made; prior behaviour may use past tense
-- keep messages self-contained: omit session narrative (e.g., `as agreed`, `per review`, `during audit`) and external references that cannot be resolved from the repository alone (e.g., issue IDs, tracker links, undocumented external sections)
+- lowercase the first letter of every sentence; a sentence opening with a proper noun, acronym, or identifier keeps that token's canonical case (`Linear MCP requires…`, `workflow.md defines…`)
+- focus on why the change is made and its effect rather than restating the header or enumerating the diff; prior behaviour may use past tense
+- keep the body concise; prefer one or two direct sentences over a single sprawling clause
+- keep messages self-contained: omit session narrative (e.g., `as agreed`, `per review`, `during audit`), implicit references to adjacent commits, and external references that cannot be resolved from the repository alone (e.g., issue IDs, tracker links, undocumented external sections)
 
 Example:
 
 ```
 update: isolate Brain and Worker into separate projects
 
-peer send_message is blocked across Antigravity projects, so cross-project handoff now uses explicit prompt templates and shared plan artifacts under ~/dingcoding/artifacts/plans/.
+direct agent messaging is unavailable across separate project workspaces, so handoff uses explicit prompt templates and shared plan artifacts.
 ```
 
 ## Correcting a commit
